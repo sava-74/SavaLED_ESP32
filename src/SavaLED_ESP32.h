@@ -67,11 +67,11 @@ public:
     ~SavaLED_ESP32();
 
     // --- Основные функции ---
-    bool begin(uint16_t numLeds, int pin);    // Инициализация
-    void show();                              // Отправка данных на ленту
-    bool canShow() const;                       // Проверка готовности к следующему кадру    
-    void setBrightness(uint8_t brightness);
-    uint16_t getNumLeds() const;
+    bool begin(uint16_t numLeds, int pin);          // Инициализация
+    void show();                                    // Отправка данных на ленту
+    bool canShow() const;                           // Проверка готовности к следующему кадру    
+    void setBrightness(uint8_t brightness);         // Установка яркости (0-255)
+    uint16_t getNumLeds() const;                    // Получение количества пикселей
     
     // --- Функции для работы с пикселями (RGB) ---
     void setPixel(uint16_t n, uint8_t r, uint8_t g, uint8_t b);

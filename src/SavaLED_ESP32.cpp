@@ -102,7 +102,7 @@ SavaLED_ESP32::~SavaLED_ESP32() {
     _cleanup();
 }
 
-void SavaLED_ESP32::_cleanup() {
+void SavaLED_ESP32::_cleanup() {                                                            // Очистка ресурсов
     if (_tx_done_sem && xSemaphoreTake(_tx_done_sem, pdMS_TO_TICKS(100)) == pdFAIL) {}
     if (_pixels) { delete[] _pixels; _pixels = nullptr; }
     if (_tx_buffer) { delete[] _tx_buffer; _tx_buffer = nullptr; }
@@ -116,7 +116,7 @@ void SavaLED_ESP32::_cleanup() {
     _isReady = false;
 }
 
-bool SavaLED_ESP32::begin(uint16_t numLeds, int pin) {
+bool SavaLED_ESP32::begin(uint16_t numLeds, int pin) {                     // Инициализация
     if (_isReady) _cleanup();
 
     _numLeds = numLeds;
@@ -147,12 +147,12 @@ bool SavaLED_ESP32::begin(uint16_t numLeds, int pin) {
     esp_err_t err = rmt_new_tx_channel(&tx_chan_config, &_ledChannel);
     if (err != ESP_OK) { _cleanup(); return false; }
     
-     rmt_bytes_encoder_config_t bytes_encoder_config = {
+     rmt_bytes_encoder_config_t bytes_encoder_config = {                            // Конфигурация энкодера
         .bit0 = {
-            .duration0 = (uint32_t)(WS2812_T0H_NS * 1ULL * RMT_LED_STRIP_RESOLUTION_HZ / 1000000000ULL),
-            .level0 = 1,
+            .duration0 = (uint32_t)(WS2812_T0H_NS * 1ULL * RMT_LED_STRIP_RESOLUTION_HZ / 1000000000ULL),        
+            .level0 = 1,                                                            // Высокий уровень для бита 0
             .duration1 = (uint32_t)(WS2812_T0L_NS * 1ULL * RMT_LED_STRIP_RESOLUTION_HZ / 1000000000ULL),
-            .level1 = 0,
+            .level1 = 0,                                                            // Низкий уровень для бита 0    
         },
         .bit1 = {
             .duration0 = (uint32_t)(WS2812_T1H_NS * 1ULL * RMT_LED_STRIP_RESOLUTION_HZ / 1000000000ULL),
@@ -178,7 +178,7 @@ bool SavaLED_ESP32::begin(uint16_t numLeds, int pin) {
     return true;
 }
 
-void SavaLED_ESP32::show() {
+void SavaLED_ESP32::show() {                                                // Отправка данных на ленту
     if (!_isReady || !canShow()) return;
     
     // Это происходит в начале отправки, подготавливая библиотеку к следующему кадру.
@@ -207,7 +207,7 @@ void SavaLED_ESP32::show() {
     }
 }
 
-bool SavaLED_ESP32::canShow() const {
+bool SavaLED_ESP32::canShow() const {                       // Проверка готовности к следующему кадру   
     if (!_isReady || !_tx_done_sem) return false;
     return uxSemaphoreGetCount(_tx_done_sem) > 0;
 }
